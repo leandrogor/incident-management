@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Incidencias · Soporte Técnico</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="app-header">
+    <div class="container header-content">
+        <div>
+            <h1>Gestión de Incidencias</h1>
+            <p class="subtitle">Panel de soporte técnico</p>
+        </div>
+        <button type="button" id="toggle-form-btn" class="btn btn-primary" aria-expanded="false" aria-controls="create-incident-section">
+            + Nueva incidencia
+        </button>
+    </div>
+</header>
+
+<main class="container">
+    <div id="error-banner" class="alert alert-error hidden" role="alert" aria-live="assertive">
+        <span id="error-banner-text"></span>
+        <button type="button" id="close-error-btn" class="alert-close" aria-label="Cerrar mensaje de error">&times;</button>
+    </div>
+
+    <output id="success-banner" class="alert alert-success hidden" aria-live="polite">
+        <span id="success-banner-text"></span>
+    </output>
+
+    <section id="create-incident-section" class="card form-section hidden" aria-label="Crear nueva incidencia">
+        <div class="card-header">
+            <h2>Registrar nueva incidencia</h2>
+        </div>
+        <form id="create-incident-form" novalidate>
+            <div class="form-grid">
+                <div class="form-group form-group-wide">
+                    <label for="incident-title">Título <span class="required">*</span></label>
+                    <input
+                            type="text"
+                            id="incident-title"
+                            name="title"
+                            maxlength="100"
+                            required
+                            placeholder="Ej. Error 500 al exportar facturas en PDF">
+                    <div class="field-meta">
+                        <span id="title-error" class="field-error"></span>
+                        <span id="title-counter" class="char-counter">0 / 100</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="incident-priority">Prioridad <span class="required">*</span></label>
+                    <select id="incident-priority" name="priority" required>
+                        <option value="ALTA">Alta</option>
+                        <option value="MEDIA" selected>Media</option>
+                        <option value="BAJA">Baja</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="incident-user">Usuario asignado (opcional)</label>
+                    <select id="incident-user" name="assignedUserId">
+                        <option value="">Sin asignar</option>
+                    </select>
+                </div>
+
+                <div class="form-group form-group-wide">
+                    <label for="incident-description">Descripción</label>
+                    <textarea
+                            id="incident-description"
+                            name="description"
+                            rows="3"
+                            maxlength="1000"
+                            placeholder="Detalla los pasos para reproducir la incidencia o el impacto observado..."></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" id="cancel-form-btn" class="btn btn-secondary">Cancelar</button>
+                <button type="submit" id="submit-incident-btn" class="btn btn-primary">Crear incidencia</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="card" aria-label="Listado de incidencias">
+        <div class="toolbar">
+            <div class="filter-group">
+                <label for="status-filter">Filtrar por estado:</label>
+                <select id="status-filter" name="statusFilter">
+                    <option value="">Todos los estados</option>
+                    <option value="ABIERTA">Abierta</option>
+                    <option value="EN_CURSO">En curso</option>
+                    <option value="CERRADA">Cerrada</option>
+                </select>
+            </div>
+            <div class="toolbar-meta">
+                <span id="incident-count" class="count-badge">0 incidencias</span>
+                <button type="button" id="refresh-btn" class="btn btn-secondary btn-sm">Actualizar</button>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table id="incidents-table">
+                <thead>
+                <tr>
+                    <th class="col-id">#</th>
+                    <th>Incidencia</th>
+                    <th class="col-priority">Prioridad</th>
+                    <th class="col-status">Estado</th>
+                    <th class="col-user">Usuario asignado</th>
+                    <th class="col-date">Fecha de creación</th>
+                </tr>
+                </thead>
+                <tbody id="incidents-tbody">
+                <tr>
+                    <td colspan="6" class="table-state">Cargando incidencias...</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
